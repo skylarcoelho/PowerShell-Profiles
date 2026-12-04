@@ -1,15 +1,5 @@
-function prompt
-{
-    "PS: $(Get-Date -Format 'h:mm:ss tt') $(Get-Location) > "
-}
-
 
 Invoke-Expression (&starship init powershell)
-
-function gb
-{
-    & "C:\Users\smcoelho\AppData\Local\Programs\Git\usr\bin\bash.exe" --login -i
-}
 
 . "$HOME\.local\bin\codex_auto.ps1"
 
@@ -30,13 +20,19 @@ if ($venvDir) {
     }
 }
 
+Import-Module PSReadLine
 
-# Run git status automatically when PowerShell starts inside a Git repo
-if (Get-Command git -ErrorAction SilentlyContinue) {
-    git rev-parse --is-inside-work-tree 2>$null | Out-Null
+# Use Helix as the external command-line editor
+$env:VISUAL = 'hx'
+$env:EDITOR = 'hx'
 
-    if ($LASTEXITCODE -eq 0) {
-        git status
-    }
-}
+# Enable Vi editing
+Set-PSReadLineOption -EditMode Vi
+Set-PSReadLineOption -ViModeIndicator Cursor
 
+# Open current command in Helix with Ctrl+G
+Set-PSReadLineKeyHandler -ViMode Command `
+    -Chord 'Ctrl+g' -Function ViEditVisually
+
+Set-PSReadLineKeyHandler -ViMode Insert `
+    -Chord 'Ctrl+g' -Function ViEditVisually

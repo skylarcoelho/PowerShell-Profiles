@@ -6,3 +6,5 @@ If (Test-Path "C:\ProgramData\miniconda3\Scripts\conda.exe") {
 }
 #endregion
 
+
+Import-Module posh-git
