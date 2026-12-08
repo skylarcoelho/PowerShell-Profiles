@@ -1,6 +1,3 @@
-
-Invoke-Expression (&starship init powershell)
-
 . "$HOME\.local\bin\codex_auto.ps1"
 
 
@@ -36,3 +33,8 @@ Set-PSReadLineKeyHandler -ViMode Command `
 
 Set-PSReadLineKeyHandler -ViMode Insert `
     -Chord 'Ctrl+g' -Function ViEditVisually
+
+Set-Alias -Name delta-cli -Value "C:\Users\smcoelho\AppData\Local\Programs\Delta\bin\delta.exe"
+
+# Keep at the bottom of your profile
+Invoke-Expression (&starship init powershell)
